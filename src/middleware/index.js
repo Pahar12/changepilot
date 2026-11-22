@@ -97,11 +97,21 @@ function validateParam(paramName, validatorFn) {
 }
 
 const { authenticate, authorize } = require('./auth');
+const {
+  createRateLimiter,
+  loginRateLimiter,
+  registerRateLimiter,
+  resetAuthRateLimits
+} = require('./rateLimiter');
 
 module.exports = {
   validateBody,
   validateQuery,
   validateParam,
   authenticate,
-  authorize
+  authorize,
+  createRateLimiter,
+  loginRateLimiter,
+  registerRateLimiter,
+  resetAuthRateLimits
 };

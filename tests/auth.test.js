@@ -9,7 +9,7 @@
  *   - GET  /api/v1/auth/me
  */
 
-const { test, describe, before, after } = require('node:test');
+const { test, describe, before, after, beforeEach } = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
 
@@ -18,6 +18,7 @@ require('dotenv').config();
 const app = require('../app');
 const prisma = require('../src/lib/prisma');
 const { signToken } = require('../src/lib/jwt');
+const { resetAuthRateLimits } = require('../src/middleware/rateLimiter');
 const env = require('../src/config/env');
 
 // ── HTTP helpers ──────────────────────────────────────────────────────────────
@@ -103,6 +104,10 @@ after(async () => {
       server.close((err) => (err ? reject(err) : resolve()))
     );
   }
+});
+
+beforeEach(async () => {
+  await resetAuthRateLimits();
 });
 
 // ── Cleanup helper ────────────────────────────────────────────────────────────
@@ -358,6 +363,23 @@ describe('GET /api/v1/auth/me', () => {
 
     const { status, body } = await get(server, '/api/v1/auth/me', {
       Authorization: `Bearer ${token}`
+    });
+
+    assert.equal(status, 401);
+    assert.equal(body.status, 'fail');
+    assert.equal(body.message, 'Invalid or expired token');
+  });
+
+  test('returns 401 when Bearer token is for a deleted or nonexistent user', async () => {
+    // Generate validly signed token for a non-existent UUID
+    const nonExistentToken = signToken(
+      { userId: '00000000-0000-4000-a000-000000000999', email: 'deleted@example.com', role: 'REQUESTER' },
+      env.jwtSecret,
+      3600
+    );
+
+    const { status, body } = await get(server, '/api/v1/auth/me', {
+      Authorization: `Bearer ${nonExistentToken}`
     });
 
     assert.equal(status, 401);

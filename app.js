@@ -7,6 +7,10 @@ const apiRoutes = require('./src/routes');
 
 const app = express();
 
+// Proxy trust configuration: defaults to false. Never blindly trust all forwarded headers.
+// Configured explicitly via TRUST_PROXY (e.g. number of reverse proxy hops or 'loopback').
+app.set('trust proxy', env.trustProxy);
+
 app.use(helmet());
 app.use(
   cors({
