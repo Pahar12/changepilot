@@ -163,8 +163,11 @@ describe('POST /api/v1/changes/:id/evidence', () => {
   });
 
   test('SQL-injection-shaped change id is rejected as an invalid UUID (400), never reaches the database', async () => {
-    const { status } = await createEvidence(server, "1' OR '1'='1", validEvidence, requesterToken);
+    const maliciousId = encodeURIComponent("1' OR '1'='1");
+    const { status, body } = await createEvidence(server, maliciousId, validEvidence, requesterToken);
     assert.equal(status, 400);
+    assert.equal(body.status, 'fail');
+    assert.ok(body.errors.some((error) => error.field === 'id'));
   });
 
   test('nonexistent change request returns 404', async () => {

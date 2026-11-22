@@ -257,8 +257,11 @@ describe('POST /api/v1/changes/:id/analyze', () => {
 
       const stored = await prisma.aIAnalysis.findMany({ where: { changeRequestId: change.id } });
       assert.equal(stored.length, 0);
+
       const events = await prisma.auditEvent.findMany({ where: { changeRequestId: change.id } });
-      assert.equal(events.length, 0);
+      assert.ok(events.some((event) => event.action === 'AI_ANALYSIS_FAILED'));
+      assert.ok(events.some((event) => event.action === 'CHANGE_CREATED'));
+      assert.ok(!events.some((event) => event.action === 'AI_ANALYSIS_COMPLETED'));
     } finally {
       await cleanupChange(change.id);
     }
