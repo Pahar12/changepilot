@@ -1,4 +1,9 @@
 node_modules
+
+# Prevent Next.js generated build output from entering Git
+/frontend/.next/
+/frontend/out/
+
 # Keep environment variables out of version control
 .env
 
