@@ -1,0 +1,127 @@
+/* ChangePilot Enterprise Design System Tokens */
+:root {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f1f5f9;
+  --bg-subtle: #f8fafc;
+  --bg-sidebar: #0f172a;
+  --bg-sidebar-hover: #1e293b;
+  --bg-sidebar-active: #334155;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+  --text-sidebar: #e2e8f0;
+  --text-sidebar-muted: #94a3b8;
+
+  --border-subtle: #e2e8f0;
+  --border-medium: #cbd5e1;
+  --border-focus: #3b82f6;
+
+  /* Brand Primary */
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-active: #1e40af;
+  --primary-subtle: #eff6ff;
+  --primary-border: #bfdbfe;
+
+  /* Status Tokens */
+  --status-draft-text: #475569;
+  --status-draft-bg: #f1f5f9;
+  --status-draft-border: #cbd5e1;
+
+  --status-review-text: #b45309;
+  --status-review-bg: #fef3c7;
+  --status-review-border: #fcd34d;
+
+  --status-approved-text: #047857;
+  --status-approved-bg: #d1fae5;
+  --status-approved-border: #6ee7b7;
+
+  --status-rejected-text: #b91c1c;
+  --status-rejected-bg: #fee2e2;
+  --status-rejected-border: #fca5a5;
+
+  --status-closed-text: #334155;
+  --status-closed-bg: #e2e8f0;
+  --status-closed-border: #cbd5e1;
+
+  /* Risk Level Tokens */
+  --risk-low-text: #1d4ed8;
+  --risk-low-bg: #dbeafe;
+  --risk-low-border: #93c5fd;
+
+  --risk-medium-text: #b45309;
+  --risk-medium-bg: #fef3c7;
+  --risk-medium-border: #fcd34d;
+
+  --risk-high-text: #c2410c;
+  --risk-high-bg: #ffedd5;
+  --risk-high-border: #fdba74;
+
+  --risk-critical-text: #991b1b;
+  --risk-critical-bg: #fee2e2;
+  --risk-critical-border: #f87171;
+
+  /* AI Accent */
+  --ai-accent: #7c3aed;
+  --ai-accent-hover: #6d28d9;
+  --ai-subtle: #f5f3ff;
+  --ai-border: #ddd6fe;
+
+  /* Elevations */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+
+  /* Fonts */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}

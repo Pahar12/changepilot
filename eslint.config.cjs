@@ -1,6 +1,6 @@
 module.exports = [
   {
-    ignores: ['node_modules/**', 'generated/**']
+    ignores: ['node_modules/**', 'generated/**', 'frontend/**']
   },
   {
     files: ['**/*.js'],
