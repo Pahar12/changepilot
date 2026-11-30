@@ -65,15 +65,15 @@ function request(server, method, path, payload, token) {
 }
 
 function createEvidence(server, changeId, payload, token) {
-  return request(server, 'POST', `/api/v1/changes/${changeId}/evidence`, payload, token);
+  return request(server, 'POST', `/api/v1/changes/${encodeURIComponent(changeId)}/evidence`, payload, token);
 }
 
 function listEvidence(server, changeId, token) {
-  return request(server, 'GET', `/api/v1/changes/${changeId}/evidence`, undefined, token);
+  return request(server, 'GET', `/api/v1/changes/${encodeURIComponent(changeId)}/evidence`, undefined, token);
 }
 
 function getEvidenceById(server, evidenceId, token) {
-  return request(server, 'GET', `/api/v1/evidence/${evidenceId}`, undefined, token);
+  return request(server, 'GET', `/api/v1/evidence/${encodeURIComponent(evidenceId)}`, undefined, token);
 }
 
 const validEvidence = {
