@@ -1,0 +1,50 @@
+.loadingContainer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background-color: var(--bg-page);
+  color: var(--text-secondary);
+}
+
+.loadingText {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.redirectNotice {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  background-color: var(--bg-page);
+}
+
+.redirectCard {
+  max-width: 400px;
+  text-align: center;
+  padding: 32px 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.redirectTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.redirectDescription {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
