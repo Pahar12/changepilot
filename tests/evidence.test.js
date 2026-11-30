@@ -65,7 +65,7 @@ function request(server, method, path, payload, token) {
 }
 
 function createEvidence(server, changeId, payload, token) {
-  return request(server, 'POST', `/api/v1/changes/${changeId}/evidence`, payload, token);
+  return request(server, 'POST', `/api/v1/changes/${encodeURIComponent(changeId)}/evidence`, payload, token);
 }
 
 function listEvidence(server, changeId, token) {
